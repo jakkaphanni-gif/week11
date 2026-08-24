@@ -19,7 +19,6 @@
                         </tr>
                     </thead>
                     <tbody>
-
                         @foreach ($blog2 as $item)
                             @php
                                 $i = $loop->iteration;
@@ -43,7 +42,6 @@
 
                             </tr>
                         @endforeach
-
                     </tbody>
                 </table>
             @else
@@ -53,6 +51,5 @@
                     <a href="/form" class="btn btn-primary mt-3">สร้างบทความใหม่</a>
                 </div>
     @endif
-
     {{ $blog2->links() }}
 @endsection
