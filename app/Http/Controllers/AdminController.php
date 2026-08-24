@@ -9,7 +9,7 @@ class AdminController extends Controller
 {
     public function blog2()
     {
-        $blog2 = DB::table('blogs')->get();
+        $blog2 = DB::table('blogs')->paginate(10);
 
         return view('blog2', compact('blog2'));
     }
@@ -53,7 +53,6 @@ class AdminController extends Controller
         return redirect('/blog2');
     }
 
-
     public function delete($id)
     {
         DB::table('blogs')->where('id', $id)->delete();
@@ -65,33 +64,39 @@ class AdminController extends Controller
     // week10
     public function change($id)
     {
-        $blog = (DB::table("blogs")->where('id', $id)->first());
+        $blog = (DB::table('blogs')->where('id', $id)->first());
         $data = [
-            'status' => !$blog->status
+            'status' => ! $blog->status,
         ];
         DB::table('blogs')->where('id', $id)->update($data);
+
         return redirect('blog2');
 
     }
-    function edit($id){
-        $blog = DB::table("blogs")->where('id', $id)->first();
-        return view("edit", compact('blog'));
+
+    public function edit($id)
+    {
+        $blog = DB::table('blogs')->where('id', $id)->first();
+
+        return view('edit', compact('blog'));
     }
-    public function update(Request $request, $id){
+
+    public function update(Request $request, $id)
+    {
         $request->validate([
-        'title' => 'required|max:50',
-        'content' => 'required',
-    ], [
-        'title.required' => 'กรุณาใส่ชื่อบทความ',
-        'title.max' => 'ชื่อบทความต้องไม่เกิน 50 ตัวอักษร',
-        'content.required' => 'กรุณาใส่เนื้อหา',
-    ]);
-    $data = [
-        'title' => $request->input('title'),
-        'content' => $request->input('content'),
-    ];
-    DB::table("blogs")->where('id', $id)->update($data);
-    return redirect('/blog2');
+            'title' => 'required|max:50',
+            'content' => 'required',
+        ], [
+            'title.required' => 'กรุณาใส่ชื่อบทความ',
+            'title.max' => 'ชื่อบทความต้องไม่เกิน 50 ตัวอักษร',
+            'content.required' => 'กรุณาใส่เนื้อหา',
+        ]);
+        $data = [
+            'title' => $request->input('title'),
+            'content' => $request->input('content'),
+        ];
+        DB::table('blogs')->where('id', $id)->update($data);
+
+        return redirect('/blog2');
     }
-    
 }
